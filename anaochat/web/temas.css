@@ -1,0 +1,182 @@
+/* Temas inspirados nos estilos clássicos de chans BR (paletas tiradas dos CSS arquivados no Wayback).
+   Recriados do zero como variáveis: sem logos, banners ou imagens dos sites originais. */
+:root {
+  --fonte: arial, helvetica, sans-serif;
+  --fonte-post: arial, helvetica, sans-serif;
+  --fonte-titulo: tahoma, sans-serif;
+  --bg: #EEF2FF;
+  --bg-img: linear-gradient(#D1D5EE, #EEF2FF 220px);
+  --texto: #000;
+  --link: #34345C;
+  --link-hover: #DD0000;
+  --titulo: #AF0A0F;
+  --reply-bg: #D6DAF0;
+  --reply-borda: #B7C5D9;
+  --nome: #117743;
+  --assunto: #0F0C5D;
+  --quote: #789922;
+  --postblock-bg: #98E;
+  --postblock-texto: #000;
+  --boardlist-bg: transparent;
+  --boardlist-texto: #89A;
+  --hr: #B7C5D9;
+  --input-bg: #fff;
+  --input-texto: #000;
+  --input-borda: #AAA;
+  --destaque: #D6BAD0;
+  --caixa-bg: #EEF2FF;
+  --botao-bg: #E8E8E8;
+  --botao-texto: #000;
+}
+
+/* Yotsuba B: o padrão do vichan, cara de todo chan BR por anos */
+[data-tema="yotsubab"] { }
+
+/* Favela: o tema verde-água do 55chan e do 1500chan */
+[data-tema="favela"] {
+  --bg: #D2FFEE; --bg-img: repeating-linear-gradient(45deg, #D2FFEE 0 22px, #CBF7E7 22px 44px);
+  --link: #345456; --link-hover: #DD0000; --titulo: #003333;
+  --reply-bg: #D6F0E4; --reply-borda: #B6DBDC; --quote: #648123;
+  --postblock-bg: #FF7800; --postblock-texto: #fff; --boardlist-bg: #EEFDFF; --boardlist-texto: #000;
+  --hr: #B7D9C5; --destaque: #B8E6CF; --caixa-bg: #EEFDFF;
+}
+
+/* Favela Bunker: a versão "noite" do 55chan */
+[data-tema="bunker"] {
+  --bg: #0b0f0c; --bg-img: radial-gradient(ellipse at center, #26332b 0%, #0b0f0c 70%);
+  --texto: #000; --link: #345456; --link-hover: #DD0000; --titulo: #D6F0E4;
+  --reply-bg: #D6F0E4; --reply-borda: #B6DBDC; --quote: #648123;
+  --postblock-bg: #FF7800; --postblock-texto: #fff; --boardlist-bg: #EEFDFF; --boardlist-texto: #000;
+  --hr: #3a4a40; --destaque: #B8E6CF; --caixa-bg: #EEFDFF; --fora: #D6F0E4; --fora-link: #9fd6c0;
+}
+
+/* Natalino: o tema de fim de ano do 55chan */
+[data-tema="natalino"] {
+  --bg: #D2FFEE; --bg-img: linear-gradient(90deg, #c0392b 0 6px, transparent 6px), repeating-linear-gradient(135deg, #D2FFEE 0 30px, #e6fff5 30px 60px);
+  --link: #345456; --link-hover: #DD0000; --titulo: #0C6C17;
+  --reply-bg: #F4FAFF; --reply-borda: #E1E1E1; --quote: #648123;
+  --postblock-bg: #C0392B; --postblock-texto: #fff; --boardlist-bg: #EEFDFF; --boardlist-texto: #8898AA;
+  --hr: #C0392B; --destaque: #FFE3E0; --caixa-bg: #F4FAFF;
+}
+
+/* Futaba: o bege original dos imageboards */
+[data-tema="futaba"] {
+  --bg: #FFFFEE; --bg-img: linear-gradient(#FED6AF, #FFFFEE 220px); --texto: #800000;
+  --link: #0000EE; --link-hover: #DD0000; --titulo: #800000; --fonte-post: "Times New Roman", serif;
+  --reply-bg: #F0E0D6; --reply-borda: #D9BFB7; --nome: #117743; --assunto: #CC1105; --quote: #789922;
+  --postblock-bg: #EA8; --postblock-texto: #800000; --boardlist-texto: #B86; --hr: #D9BFB7;
+  --destaque: #F0C0B0; --caixa-bg: #FFFFEE;
+}
+
+/* Burichan: o azul-lilás do kusaba, usado no 55chan antigo, 1500chan e brchan */
+[data-tema="burichan"] {
+  --bg: #EEF2FF; --bg-img: none; --fonte-post: serif;
+  --reply-bg: #D6DAF0; --reply-borda: #B7C5D9; --postblock-bg: #9988EE;
+}
+
+/* Jungle: o verde do 1500chan e do brchan */
+[data-tema="jungle"] {
+  --bg: #FFFFEE; --bg-img: linear-gradient(#E9F5D9, #FFFFEE 200px); --texto: #054500;
+  --link: #0000EE; --link-hover: #00990B; --titulo: #054500; --fonte-titulo: Georgia, serif;
+  --reply-bg: #F7F7D8; --reply-borda: #E5D959; --nome: #800000; --assunto: #CC1105; --quote: #789922;
+  --postblock-bg: #65AB6B; --postblock-texto: #054500; --boardlist-texto: #52794F; --hr: #054500;
+  --destaque: #EFE89A; --caixa-bg: #FFFFEE;
+}
+
+/* Brchan: amarelinho com borda dourada */
+[data-tema="brchan"] {
+  --bg: #FFFFEE; --bg-img: none; --texto: #242B23; --link: #2F4D0C; --link-hover: red; --titulo: #054500;
+  --reply-bg: #FFFBDC; --reply-borda: #E5D959; --quote: #789922; --postblock-bg: #E5D959;
+  --boardlist-texto: #52794F; --hr: #054500; --destaque: #F5EC9A; --caixa-bg: #FFFFEE;
+}
+
+/* Cannabica: verde de maconheiro, 1500chan */
+[data-tema="cannabica"] {
+  --bg: #E3F2D5; --bg-img: radial-gradient(circle at 20% 10%, #f0fae6, #D3EBC0 70%); --texto: #054500;
+  --link: #0000EE; --link-hover: #00990B; --titulo: #054500; --fonte-titulo: Georgia, serif;
+  --reply-bg: #CFE8B8; --reply-borda: #9BCB7A; --nome: #800000; --assunto: #CC1105; --quote: #4d6b0f;
+  --postblock-bg: #65AB6B; --postblock-texto: #054500; --boardlist-texto: #2f5f2a; --hr: #117743;
+  --destaque: #B5DA94; --caixa-bg: #EEF8E5;
+}
+
+/* Café: o bege-marrom do 1500chan */
+[data-tema="cafe"] {
+  --bg: #EBE5B5; --bg-img: linear-gradient(#D9CF8E, #EBE5B5 260px); --texto: #111;
+  --fonte: Calibri, "Segoe UI", sans-serif; --fonte-post: Calibri, "Segoe UI", sans-serif;
+  --link: #000; --link-hover: #3E2018; --titulo: #541F14;
+  --reply-bg: #C3CBA4; --reply-borda: #B4B4B4; --nome: #CE306A; --assunto: #94224C; --quote: #4f6a10;
+  --postblock-bg: rgba(173,87,19,.5); --postblock-texto: #000; --boardlist-texto: #541F14; --hr: #AD5713;
+  --destaque: #AFB98A; --caixa-bg: #F3EFCF;
+}
+
+/* Guará: cinza e vinho, 1500chan */
+[data-tema="guara"] {
+  --bg: #EEEEEE; --bg-img: none; --texto: #222; --link: #660000; --link-hover: #222; --titulo: #660000;
+  --reply-bg: #E1DCDC; --reply-borda: #CBBFBF; --nome: #880000; --quote: #789922;
+  --postblock-bg: rgba(80,0,0,.55); --postblock-texto: #fff; --boardlist-texto: #600; --hr: #c9b9b9;
+  --destaque: #D5C2C2; --caixa-bg: #F5F2F2;
+}
+
+/* Caralivro: a paródia azulzinha de rede social, 1500chan */
+[data-tema="caralivro"] {
+  --bg: #fff; --bg-img: linear-gradient(#3B5998 0 42px, #fff 42px); --texto: #000;
+  --fonte: "Lucida Grande", Tahoma, Verdana, Arial, sans-serif; --fonte-post: "Lucida Grande", Tahoma, Verdana, Arial, sans-serif;
+  --link: #3B5998; --link-hover: #3B5998; --titulo: #3B5998;
+  --reply-bg: #EDEFF4; --reply-borda: #D8DFEA; --nome: #3B5998; --assunto: #02679C; --quote: #789922;
+  --postblock-bg: #EDEFF4; --postblock-texto: #333; --boardlist-bg: #3B5998; --boardlist-texto: #fff; --boardlist-link: #fff;
+  --hr: #E9E9E9; --destaque: #D8DFEA; --caixa-bg: #fff; --botao-bg: #5B74A8; --botao-texto: #fff;
+}
+
+/* Orkut: o tema saudosista do brchan */
+[data-tema="orkut"] {
+  --bg: #D9E6F7; --bg-img: linear-gradient(#BCD1EE, #D9E6F7 200px); --texto: #000; --fonte: Verdana, sans-serif;
+  --fonte-post: Verdana, sans-serif; --link: #02679C; --link-hover: #00344F; --titulo: #BB1896;
+  --reply-bg: #FFFFFF; --reply-borda: #B9C4D6; --nome: #000; --assunto: #02679C; --quote: #789922;
+  --postblock-bg: #EFF7FF; --postblock-texto: #000; --boardlist-texto: #02679C; --hr: #B9C4D6;
+  --destaque: #F4E1F0; --caixa-bg: #EFF7FF;
+}
+
+/* 27chan: amarelo-ovo com azul */
+[data-tema="27chan"] {
+  --bg: #FFFDE3; --bg-img: linear-gradient(#FFF27A, #FFFDE3 240px); --texto: #000; --titulo: #001D7E;
+  --link: #00458B; --link-hover: #9E9100;
+  --reply-bg: #FFF8A8; --reply-borda: #D8C300; --quote: #789922; --postblock-bg: #D8C300;
+  --boardlist-bg: rgba(255,255,255,.6); --boardlist-texto: #A9980A; --hr: #D8C300; --destaque: #FFEE55;
+  --caixa-bg: #FFFDE3;
+}
+
+/* Magalichan: rosa choque */
+[data-tema="magali"] {
+  --bg: #FFB5D8; --bg-img: radial-gradient(circle, #ffc9e3 2px, transparent 2.5px) 0 0/22px 22px, #FFB5D8;
+  --titulo: #D81159; --link: #8F0B3B; --link-hover: #D81159;
+  --reply-bg: #FFAFCC; --reply-borda: #FF4782; --quote: #3D7710; --postblock-bg: #FF4782; --postblock-texto: #fff;
+  --boardlist-texto: #8F0B3B; --hr: #FF4782; --destaque: #FF85B3; --caixa-bg: #FFD3E8;
+}
+
+/* VHS: preto, cinza e chiado de fita */
+[data-tema="vhs"] {
+  --bg: #000; --bg-img: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px), #000;
+  --texto: #A0A0A0; --link: #FFFFFF; --link-hover: #A0A0A0; --titulo: rgba(255,255,255,.85);
+  --fonte-titulo: "Courier New", monospace;
+  --reply-bg: #202020; --reply-borda: #101010; --nome: #8fbf8f; --assunto: #d0d0d0; --quote: #8ba446;
+  --postblock-bg: #202020; --postblock-texto: #ddd; --boardlist-texto: #fff; --hr: #333;
+  --input-bg: #101010; --input-texto: #fff; --input-borda: #333; --destaque: #3a3a3a; --caixa-bg: #111;
+  --botao-bg: #222; --botao-texto: #ddd;
+}
+
+/* Tomorrow: o tema escuro que todo anon usa às 3h */
+[data-tema="tomorrow"] {
+  --bg: #1D1F21; --bg-img: none; --texto: #C5C8C6; --link: #81A2BE; --link-hover: #5F89AC; --titulo: #C5C8C6;
+  --reply-bg: #282A2E; --reply-borda: #111; --nome: #C5C8C6; --assunto: #B294BB; --quote: #B5BD68;
+  --postblock-bg: #282A2E; --postblock-texto: #C5C8C6; --boardlist-texto: #81A2BE; --hr: #282A2E;
+  --input-bg: #282A2E; --input-texto: #C5C8C6; --input-borda: #111; --destaque: #1D1D21; --caixa-bg: #1D1F21;
+  --botao-bg: #373B41; --botao-texto: #C5C8C6;
+}
+
+/* Photon: cinza claro com laranja */
+[data-tema="photon"] {
+  --bg: #EEEEEE; --bg-img: none; --texto: #333; --link: #FF6600; --link-hover: #FF3300; --titulo: #004A99;
+  --reply-bg: #DDDDDD; --reply-borda: #CCCCCC; --nome: #004A99; --assunto: #002244; --quote: #789922;
+  --postblock-bg: #CCCCCC; --postblock-texto: #333; --boardlist-texto: #888; --hr: #CCC; --destaque: #F5CFAF;
+  --caixa-bg: #F4F4F4;
+}

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="favela">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anãochat</title>
+<link rel="icon" href="anao.svg">
+<link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<!-- barra de boards, igual chan -->
+<nav class="boardlist" id="boardlist"></nav>
+
+<header class="topo">
+  <img src="anao.svg" class="mascote" alt="" id="mascote" title="clica em mim">
+  <h1 id="titulo-board">/b/ - Aleatório</h1>
+  <div class="subtitulo" id="subtitulo">o chat onde todo mundo é anão</div>
+</header>
+
+<div class="abas" id="abas">
+  <button class="aba" data-modo="fio">Fio de chan</button><button class="aba" data-modo="chan">Chan ao vivo</button><button class="aba" data-modo="chat">Chat</button>
+</div>
+
+<div class="status" id="status"><span class="bolinha"></span><span id="status-texto">verificando o anão...</span></div>
+
+<!-- formulário de post -->
+<div id="modo-fio">
+<form class="postform" id="postform" autocomplete="off">
+  <table>
+    <tr><th>Nome</th><td><input id="f-nome" maxlength="35" placeholder="Anônimo"></td></tr>
+    <tr><th>E-mail</th><td><input id="f-email" maxlength="40" placeholder="sage (não sobe o fio) · dado 2d6" title="Como nos chans: escreva sage para postar sem subir o fio, ou dado 2d6 para rolar dados. No nome, nome#senha vira tripcode."></td></tr>
+    <tr><th>Assunto</th><td><input id="f-assunto" maxlength="100" placeholder="(opcional, ninguém lê mesmo)"> </td></tr>
+    <tr><th>Mensagem</th><td><textarea id="f-msg" rows="5" placeholder="escreve aí, anon. >greentext funciona. Clica no número de um post pra responder ele."></textarea></td></tr>
+    <tr><th>Arquivo</th><td class="arquivo-td">
+      <input type="file" id="f-arquivo" accept="image/*,video/*,audio/*">
+      <span class="anexo" id="f-anexo"></span>
+    </td></tr>
+    <tr><th>Anons</th><td>
+      <select id="f-anons" title="quantos anons respondem direto o seu post">
+        <option value="1">1 anon responde</option><option value="2">2 anons respondem</option>
+        <option value="3">3 anons respondem</option><option value="5">5 anons respondem</option>
+      </select>
+      <button type="submit" class="botao grande" id="b-postar">Postar</button>
+    </td></tr>
+    <tr><th>Depois</th><td>
+      <select id="f-continuar" title="depois de responderem você, os anons continuam discutindo entre eles">
+        <option value="0">o fio para</option><option value="4">eles discutem mais 4 posts</option>
+        <option value="8">eles discutem mais 8 posts</option><option value="15">mais 15 posts (treta)</option>
+        <option value="-1">até eu mandar calar a boca</option>
+      </select>
+    </td></tr>
+  </table>
+  <div class="acoes-form">
+    <button type="button" class="link" id="b-anao-abre">[o anão abre um fio]</button>
+    <button type="button" class="link" id="b-noticia" title="pega uma manchete de hoje na internet e o anão abre um fio sobre ela">[fio sobre notícia de hoje]</button>
+    <button type="button" class="link" id="b-mais">[continuar o fio]</button>
+    <button type="button" class="link" id="b-novo">[novo fio]</button>
+    <button type="button" class="link escondido" id="b-parar">[CALA A BOCA, ANÃO]</button>
+  </div>
+</form>
+
+<hr>
+<main id="fio" class="fio"></main>
+<div id="fio-rodape" class="fio-rodape"></div>
+<div id="vazio" class="vazio"></div>
+<hr>
+</div>
+
+<!-- modo chan: a board inteira anda sozinha -->
+<div id="modo-chan" class="escondido">
+  <div class="chan-topo">
+    <button type="button" class="botao grande" id="b-chan">Ligar o chan</button>
+    <label>Ritmo:
+      <select id="ch-ritmo" title="de quanto em quanto tempo sai um post novo">
+        <option value="0">no limite (o que a placa de vídeo aguentar)</option>
+        <option value="5">um post a cada 5 segundos</option><option value="20">um post a cada 20 segundos</option>
+        <option value="60">um post por minuto</option><option value="300">um post a cada 5 minutos</option>
+        <option value="900">um post a cada 15 minutos</option><option value="3600">um post por hora</option>
+      </select>
+    </label>
+    <label title="parte dos fios novos comenta uma manchete de verdade, pega de feeds de notícia"><input type="checkbox" id="ch-noticias"> fios sobre notícias de hoje</label>
+    <button type="button" class="link" id="b-chan-limpa">[limpar a board]</button>
+    <div class="chan-info" id="chan-info"></div>
+    <div class="chan-dica">Os anões abrem fios e respondem uns aos outros sem parar, até você mandar parar. Clica num post ou em [abrir o fio] pra entrar na conversa.</div>
+    <div class="chan-dica"><b>Tudo aqui é gerado por máquina.</b> Nos fios de notícia só a manchete (com a fonte entre parênteses) é real; os comentários são inventados e podem ser ofensivos ou falsos.</div>
+  </div>
+  <div class="chan-nav" id="chan-nav"></div>
+  <hr>
+  <main id="chan-board" class="fio"></main>
+  <div class="chan-nav" id="chan-nav2"></div>
+</div>
+
+<!-- modo chat: conversa 1 a 1 -->
+<div id="modo-chat" class="escondido">
+  <div class="chat-topo">
+    Falando com: <select id="c-persona"></select>
+    <button class="link" id="b-chat-nova">[nova conversa]</button>
+    <button class="link escondido" id="b-chat-parar">[CALA A BOCA]</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="anexo chat-anexo" id="chat-anexo"></div>
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <label class="botao clipe" title="anexar imagem, vídeo ou áudio">📎<input type="file" id="chat-arquivo" accept="image/*,video/*,audio/*" hidden></label>
+    <textarea id="chat-txt" rows="3" placeholder="escreve aí... (Enter envia, Shift+Enter pula linha)"></textarea>
+    <button class="botao grande" type="submit">Enviar</button>
+  </form>
+  <hr>
+</div>
+
+<section class="historico" id="historico-box">
+  <h3 id="historico-titulo">Fios anteriores <small>(salvos só neste PC)</small></h3>
+  <ul id="historico"></ul>
+</section>
+
+<footer class="rodape">
+  <span>Estilo: <select id="sel-tema"></select></span>
+  <span>Site: <select id="sel-site"></select></span>
+  <span class="links">
+    <button class="link" id="b-modelos">[cérebro do anão]</button>
+    <button class="link" id="b-config">[configurações]</button>
+    <button class="link" id="b-sobre">[sobre]</button>
+    <button class="link" id="b-sair">[desligar]</button>
+  </span>
+  <p class="aviso-rodape">Tudo aqui é gerado por um modelo de linguagem treinado em lixo de internet. Nada é opinião de ninguém. Não leve a sério, não faça nada que o anão mandar.</p>
+</footer>
+
+<!-- janelas -->
+<div class="modal" id="m-portao"><div class="caixa">
+  <h2>⚠ AVISO ⚠</h2>
+  <p>Você está prestes a entrar num <b>chan brasileiro simulado</b>. O anão foi treinado em anos de posts de chans BR: tem palavrão, humor negro, ofensa gratuita, teoria da conspiração e muito chorume.</p>
+  <p>Nada que ele fala é verdade, conselho ou opinião de alguém. É um papagaio estatístico com síndrome de anon.</p>
+  <ul class="avisos">
+    <li><b>Conteúdo ofensivo de verdade.</b> O modelo aprendeu com posts reais, sem seleção de opinião: sai racismo, antissemitismo, misoginia, homofobia, extremismo político e desinformação, do jeito que aparecem nesses sites. O app mostra isso; não endossa nada disso.</li>
+    <li><b>Tudo é inventado.</b> Histórias, "fatos", números e acusações contra pessoas reais são ficção gerada por máquina. Não repasse como se fosse verdade.</li>
+    <li><b>Notícias.</b> Com a internet ligada, o app baixa manchetes de sites de notícia. A manchete é real; o comentário do anão embaixo dela é inventado.</li>
+    <li><b>Você escolhe.</b> Em Configurações dá para desligar a internet e trocar a versão do treino (com personalidades ou original).</li>
+  </ul>
+  <p><b>Só para maiores de 18 anos.</b></p>
+  <div class="botoes">
+    <button class="botao grande" id="b-maior">Sou maior de idade e aguento</button>
+    <button class="botao" id="b-menor">Sou menor de idade</button>
+  </div>
+</div></div>
+
+<div class="modal" id="m-menor"><div class="caixa">
+  <h2>Vai fazer o dever de casa</h2>
+  <p>Volta quando fizer 18. O anão vai estar aqui, envelhecendo mal.</p>
+  <div class="botoes"><button class="botao" id="b-tchau">Tá bom, mãe</button></div>
+</div></div>
+
+<div class="modal" id="m-modelos"><div class="caixa larga">
+  <button class="fechar" data-fechar>×</button>
+  <h2>Escolha o cérebro do anão</h2>
+  <div class="hw" id="hw"></div>
+  <div class="midia-setup" id="midia-setup"></div>
+  <div class="cards" id="cards"></div>
+  <p class="nota">Os modelos vêm do Hugging Face (huihui-ai, abliterados = sem frescura de recusa) e ficam em <code id="pasta"></code>. "Treinado em chan" = tem o LoRA do anãochat; "só prompt" = o modelo puro fingindo ser anon.</p>
+</div></div>
+
+<div class="modal" id="m-config"><div class="caixa">
+  <button class="fechar" data-fechar>×</button>
+  <h2>Configurações</h2>
+  <label>Nível de chorume (temperatura): <b id="v-temp"></b>
+    <input type="range" id="c-temp" min="0.3" max="1.5" step="0.05">
+    <span class="escala"><span>bibliotecário</span><span>anon médio</span><span>bêbado às 3h</span></span>
+  </label>
+  <label>Tamanho máximo do post: <b id="v-max"></b> tokens
+    <input type="range" id="c-max" min="60" max="900" step="10">
+    <span class="escala"><span>"kek"</span><span>post normal</span><span>textão de militante</span></span>
+  </label>
+  <h3>A comunidade</h3>
+  <p class="nota">Os anons que frequentam seus fios. Cada um tem uma personalidade e, com a memória ligada, lembra do que disse em fios anteriores. O tamanho inicial foi escolhido pela força do seu PC, mas quem manda é você: ponha quantos quiser, e quantos de cada tipo. Anon a mais não pesa no PC; só deixa o chan mais variado.</p>
+  <label>Anons na comunidade: <input type="number" id="c-comunidade" min="2" max="500" style="width:70px"> <small>(muda o total; o app sorteia os tipos)</small></label>
+  <label>Erros de português:
+    <select id="c-erros">
+      <option value="0">ninguém erra (todo mundo escreve direitinho)</option>
+      <option value="1">poucos erram</option>
+      <option value="2">como num chan de verdade (padrão)</option>
+      <option value="3">analfabetismo geral</option>
+    </select></label>
+  <label class="check"><input type="checkbox" id="c-rolar"> Rolar a tela sozinho até cada post novo</label>
+  <label class="check"><input type="checkbox" id="c-links"> Links de verdade nos posts <small>(o [link] do anão vira o endereço da notícia ou uma busca pelo assunto do fio; clicar abre no seu navegador)</small></label>
+  <p class="nota">Cada anon tem o seu jeito de escrever: uns acertam tudo, outros comem acento, abreviam (vc, pq, tb) ou erram feio. Abaixo, quantos anons existem de cada personalidade; mude o número à vontade. Para banir um anon, clique em [denunciar] no post dele: se a "moderação" aceitar, ele para de postar até a pena acabar.</p>
+  <label class="check"><input type="checkbox" id="c-memoria"> Memória entre fios (os anons lembram de fios anteriores)</label>
+  <label class="check"><input type="checkbox" id="c-persona-vis"> Mostrar a personalidade de cada anon ao lado do ID</label>
+  <h3>Internet</h3>
+  <label class="check"><input type="checkbox" id="c-internet"> O anão lê as manchetes do dia pra saber o que acontece no mundo</label>
+  <p class="nota"><b>Ligado:</b> o app baixa só títulos e resumos de notícia dos feeds públicos da lista abaixo, sorteando alguns a cada 15 minutos. Nada seu é enviado: nem conversas, nem posts. A manchete é real, o comentário do anão é inventado. <b>Desligado:</b> o app não acessa a internet para nada além de baixar modelos quando você pede.</p>
+  <label class="check"><input type="checkbox" id="c-mundo"> Incluir a imprensa internacional (manchetes em inglês, espanhol e francês)</label>
+  <details class="nota" id="c-fontes"><summary>Ver as fontes que vêm com o app</summary><div id="c-fontes-lista">...</div></details>
+  <label>Mais fontes de notícia (feeds RSS ou Atom, um endereço por linha):
+    <textarea id="c-feeds" rows="3" spellcheck="false" placeholder="https://site.com/feed.xml"></textarea>
+  </label>
+  <div class="botoes"><button type="button" class="botao" id="b-feeds">Salvar e testar as fontes</button></div>
+  <p class="nota" id="c-feeds-res">As fontes que você acrescentar valem para todas as boards e entram em toda atualização, junto com as do app. O app só lê o título e o resumo de cada notícia. Até 20 endereços.</p>
+  <h3>Versão do treino</h3>
+  <label><select id="c-versao">
+    <option value="personas">Com personalidades (padrão)</option>
+    <option value="original">Original, só o acervo de chans</option>
+  </select></label>
+  <p class="nota"><b>Com personalidades:</b> além do acervo, o anão passou por um segundo treino para obedecer a personalidade de cada anon (o oldfag, o /pol/aco, o coomer...). Nos exemplos escolhidos para esse segundo treino ficaram de fora posts com ódio racial ou antissemita, nazismo, violência sexual e menores. O que ele aprendeu no primeiro treino continua lá.<br>
+  <b>Original:</b> treinado direto nos posts dos chans, sem nenhuma seleção de conteúdo. É a versão mais fiel ao material bruto; as personalidades aparecem bem menos.<br>
+  As duas versões são ofensivas. Ao trocar, o anão recarrega sozinho. <span id="c-versao-falta"></span></p>
+  <ul class="roster" id="c-roster"></ul>
+  <div class="botoes"><button type="button" class="botao" id="b-desbanir">Anistia geral (desbanir todos)</button></div>
+  <div class="botoes">
+    <button class="botao" id="b-auto">Ajustar pelo meu PC</button>
+    <button class="botao" id="b-esquecer">Nova comunidade (esquece tudo)</button>
+  </div>
+  <h3>Motor</h3>
+  <label class="check"><input type="checkbox" id="c-cpu"> Usar só a CPU (se a placa de vídeo der problema)</label>
+  <label>Memória de conversa (contexto):
+    <select id="c-ctx"><option value="2048">2048 (PC fraco)</option><option value="4096">4096 (padrão)</option><option value="8192">8192 (PC forte)</option></select>
+  </label>
+  <p class="nota">CPU e contexto só valem quando o modelo é recarregado.</p>
+  <div class="botoes"><button class="botao" id="b-recarregar">Recarregar o anão</button></div>
+</div></div>
+
+<div class="modal" id="m-sobre"><div class="caixa">
+  <button class="fechar" data-fechar>×</button>
+  <h2>anãochat <small id="versao"></small></h2>
+  <p>Um chatbot que fala como anon de chan brasileiro. Roda 100% no seu PC: nada vai pra nuvem, ninguém lê suas conversas (nem o anão lembra delas).</p>
+  <p>Motor: <a href="https://github.com/ggml-org/llama.cpp" target="_blank">llama.cpp</a>. Modelos: Qwen3.5 abliterado por huihui-ai, quantizado por mradermacher. Temas inspirados nos estilos clássicos dos chans BR.</p>
+  <p>Dica: clique no número de um post (No.) pra responder ele. Linhas começando com &gt; viram greentext.</p>
+  <h3>Avisos, sem ironia</h3>
+  <ul class="avisos">
+    <li><b>De onde vem o texto:</b> de um modelo de linguagem treinado em posts públicos de chans brasileiros (ao vivo e arquivados). Não houve seleção por opinião: o que tinha lá de racismo, antissemitismo, misoginia, homofobia, extremismo e desinformação o modelo reproduz.</li>
+    <li><b>Para que serve:</b> humor, curiosidade e estudo de como essas comunidades escrevem. Não é fonte de informação, conselho ou opinião de ninguém, nem de quem fez o app.</li>
+    <li><b>Ficção:</b> tudo que os anões dizem é inventado, inclusive sobre pessoas e fatos reais. No modo "Chan ao vivo" e nos fios sobre notícia, só a manchete (com a fonte entre parênteses) é real.</li>
+    <li><b>Privacidade:</b> tudo roda no seu PC. A única coisa que sai para a internet são os pedidos de download de modelos e, se você deixar ligado, das manchetes.</li>
+    <li><b>Suas opções</b> (em Configurações): internet ligada ou desligada; versão do treino "com personalidades" ou "original"; quantos anons e quais ritmos. No modo chat, a persona "normal" é o modelo sem o treino de chan.</li>
+    <li><b>Maiores de 18.</b> Se o conteúdo te fizer mal, feche o app. Não use para atacar ou assediar ninguém.</li>
+  </ul>
+  <p class="nota">Pasta de dados: <code id="pasta2"></code></p>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script src="extras.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

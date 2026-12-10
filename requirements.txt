@@ -1,0 +1,5 @@
+# para rodar a partir do código (python -m anaochat)
+pywebview>=5
+# só para gerar o .exe
+pyinstaller>=6
+pillow

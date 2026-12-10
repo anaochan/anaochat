@@ -1,0 +1,175 @@
+{
+  "_comment": "Modelos que o anãochat oferece. Todos abliterados (huihui-ai), GGUF quantizados por mradermacher. 'adapter' é o LoRA treinado em chans BR (vem no zip do release, pasta adapters/). 'mem_gb' é a memória (VRAM + RAM) que o modelo precisa para rodar com folga. 'mmproj' = olhos/ouvidos do modelo (imagem, vídeo e, no Gemma, áudio); opcional.",
+  "models": [
+    {
+      "id": "qwen35-0.8b",
+      "tier": "Batata Assada",
+      "tagline": "Roda até na torradeira. Inteligência de torradeira também.",
+      "name": "Qwen3.5 0.8B abliterado",
+      "repo": "mradermacher/Huihui-Qwen3.5-0.8B-abliterated-GGUF",
+      "file": "Huihui-Qwen3.5-0.8B-abliterated.Q4_K_M.gguf",
+      "size": 527503840,
+      "sha256": "411e0f945a5d57c63f33bcb5bfa4d5c2711d1ce28cb7635201ac0c311a7dfdf0",
+      "mem_gb": 2,
+      "adapter": "anaochat-qwen3.5-0.8b-lora.gguf",
+      "mmproj": {
+        "file": "Huihui-Qwen3.5-0.8B-abliterated.mmproj-Q8_0.gguf",
+        "size": 115923744,
+        "sha256": "3c733bd5daf8dd176b127221b152686155397ebb97ad1c80c4135244a1f797f1"
+      },
+      "midia": [
+        "imagem",
+        "video"
+      ]
+    },
+    {
+      "id": "qwen35-2b",
+      "tier": "Positivo de Guerra",
+      "tagline": "Pro notebook que você comprou em 12x nas Casas Bahia.",
+      "name": "Qwen3.5 2B abliterado",
+      "repo": "mradermacher/Huihui-Qwen3.5-2B-abliterated-GGUF",
+      "file": "Huihui-Qwen3.5-2B-abliterated.Q4_K_M.gguf",
+      "size": 1270809024,
+      "sha256": "aa25eea787afe56a097268f7ed3460cb623e1901d2e89cd2b654cabb42f80636",
+      "mem_gb": 3,
+      "adapter": "anaochat-qwen3.5-2b-lora.gguf",
+      "mmproj": {
+        "file": "Huihui-Qwen3.5-2B-abliterated.mmproj-Q8_0.gguf",
+        "size": 364664448,
+        "sha256": "d5ca558662f6eb46201c08c567ecac6c5b5628cacd6182413ed12342441bf7d6"
+      },
+      "midia": [
+        "imagem",
+        "video"
+      ]
+    },
+    {
+      "id": "qwen35-4b",
+      "tier": "PC de Lan House",
+      "tagline": "O meio-termo honesto. Fala besteira com coerência.",
+      "name": "Qwen3.5 4B abliterado",
+      "repo": "mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+      "file": "Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf",
+      "size": 2707514688,
+      "sha256": "423f10b6ec2d99c3378143d7cd3b80eb4887b3ed92103103ac59173b404f4f7c",
+      "mem_gb": 5,
+      "adapter": "anaochat-qwen3.5-4b-lora.gguf",
+      "mmproj": {
+        "file": "Huihui-Qwen3.5-4B-abliterated.mmproj-Q8_0.gguf",
+        "size": 366894720,
+        "sha256": "650e2af8754b8b10e21debdbaf352cab43cd2435ec8ed56b893b9b581ae4a95c"
+      },
+      "midia": [
+        "imagem",
+        "video"
+      ]
+    },
+    {
+      "id": "qwen35-9b",
+      "tier": "PC Gamer de Burguesinho",
+      "tagline": "O anão completo. Precisa de placa de vídeo decente ou muita paciência.",
+      "name": "Qwen3.5 9B abliterado",
+      "repo": "mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF",
+      "file": "Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
+      "size": 5627045248,
+      "sha256": "ea1858ef4dc4b648b8dbb44612962a0333e945060dd0545ac0f28d7c4416e4b3",
+      "mem_gb": 8,
+      "adapter": "anaochat-qwen3.5-9b-lora.gguf",
+      "mmproj": {
+        "file": "Huihui-Qwen3.5-9B-abliterated.mmproj-Q8_0.gguf",
+        "size": 624229760,
+        "sha256": "cf54897b6bbfa89c809fdc2b8236e0977bed70760b39ee8f11d87296e1d0e046"
+      },
+      "midia": [
+        "imagem",
+        "video"
+      ]
+    },
+    {
+      "id": "gemma4-e2b",
+      "tier": "Rádio de Pilha",
+      "tagline": "Ouve áudio e vê imagem. Pequeno e sem treino de chan: o anão aqui é só prompt.",
+      "name": "Gemma 4 E2B abliterado",
+      "repo": "mradermacher/Huihui-gemma-4-E2B-it-abliterated-GGUF",
+      "file": "Huihui-gemma-4-E2B-it-abliterated.Q4_K_M.gguf",
+      "size": 3427874272,
+      "sha256": "55044454df35c2e3b9f4ca7a52b27cc7b057b3b3547cd114183196c31f5062a8",
+      "mem_gb": 5,
+      "adapter": null,
+      "mmproj": {
+        "file": "Huihui-gemma-4-E2B-it-abliterated.mmproj-Q8_0.gguf",
+        "size": 557368128,
+        "sha256": "030b1a496787c3ca9240552a3d5488db0ba50c6d6cdc878793513340d736765c"
+      },
+      "midia": [
+        "imagem",
+        "video",
+        "audio"
+      ]
+    },
+    {
+      "id": "gemma4-e4b",
+      "tier": "Orelhão",
+      "tagline": "O que mais ouve: áudio, imagem e vídeo. Sem treino de chan, só prompt.",
+      "name": "Gemma 4 E4B abliterado",
+      "repo": "mradermacher/Huihui-gemma-4-E4B-it-abliterated-GGUF",
+      "file": "Huihui-gemma-4-E4B-it-abliterated.Q4_K_M.gguf",
+      "size": 5335286272,
+      "sha256": "d793116ec11cacac0228e7c907a40e9765969d76dd45708f0f638df008718f87",
+      "mem_gb": 8,
+      "adapter": null,
+      "mmproj": {
+        "file": "Huihui-gemma-4-E4B-it-abliterated.mmproj-Q8_0.gguf",
+        "size": 559874880,
+        "sha256": "46f248feeb9288819cdd6a239dfa42335780dcf085165247cbe2c56cae403839"
+      },
+      "midia": [
+        "imagem",
+        "video",
+        "audio"
+      ]
+    },
+    {
+      "id": "qwen35-27b",
+      "tier": "Servidor da NASA",
+      "tagline": "Sem treino de chan, só o prompt. Mais esperto, menos anão.",
+      "name": "Qwen3.5 27B abliterado",
+      "repo": "mradermacher/Huihui-Qwen3.5-27B-abliterated-GGUF",
+      "file": "Huihui-Qwen3.5-27B-abliterated.Q4_K_M.gguf",
+      "size": 16540272704,
+      "sha256": "5a2321c22682c7109907d6a4c0293b9c6349bc239d4e7b9aaa1e14b98add4484",
+      "mem_gb": 20,
+      "adapter": null,
+      "mmproj": {
+        "file": "Huihui-Qwen3.5-27B-abliterated.mmproj-Q8_0.gguf",
+        "size": 629247488,
+        "sha256": "aea72036c3c419a5bef94da13c28d5f06cc6da03308413b2e6b9b1ddac1bb841"
+      },
+      "midia": [
+        "imagem",
+        "video"
+      ]
+    },
+    {
+      "id": "qwen35-35b-a3b",
+      "tier": "Data Center da Petrobras",
+      "tagline": "MoE: grandão mas rápido até na CPU, se você tiver 32 GB de RAM. Sem treino de chan.",
+      "name": "Qwen3.5 35B-A3B abliterado",
+      "repo": "mradermacher/Huihui-Qwen3.5-35B-A3B-abliterated-GGUF",
+      "file": "Huihui-Qwen3.5-35B-A3B-abliterated.Q4_K_M.gguf",
+      "size": 21169118016,
+      "sha256": "f3321b73521fbab3b95c2b05d8ea940042933527d8056f7d1f6c3bf569011cea",
+      "mem_gb": 24,
+      "adapter": null,
+      "mmproj": {
+        "file": "Huihui-Qwen3.5-35B-A3B-abliterated.mmproj-Q8_0.gguf",
+        "size": 614194720,
+        "sha256": "2e9b44990c3d88d57d5465426c35a169022697c897ebe18c033c2832ab756b34"
+      },
+      "midia": [
+        "imagem",
+        "video"
+      ]
+    }
+  ]
+}

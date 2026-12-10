@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- o anão: capacete, barbão e cara de quem passou a noite no chan -->
+  <ellipse cx="50" cy="94" rx="30" ry="5" fill="#000" opacity=".15"/>
+  <path d="M22 70 Q20 92 50 92 Q80 92 78 70 Z" fill="#2f6b3a"/>
+  <circle cx="50" cy="48" r="24" fill="#f2c39b"/>
+  <path d="M24 46 Q26 20 50 18 Q74 20 76 46 Q64 38 50 38 Q36 38 24 46 Z" fill="#8a8f98"/>
+  <path d="M24 46 Q36 38 50 38 Q64 38 76 46 L76 50 Q64 42 50 42 Q36 42 24 50 Z" fill="#6b7079"/>
+  <path d="M22 40 L12 30 L24 36 Z M78 40 L88 30 L76 36 Z" fill="#e8e0c8"/>
+  <path d="M28 54 Q30 88 50 90 Q70 88 72 54 Q66 66 50 66 Q34 66 28 54 Z" fill="#b5651d"/>
+  <path d="M40 62 Q50 70 60 62 Q56 66 50 66 Q44 66 40 62 Z" fill="#8b4a12"/>
+  <ellipse cx="50" cy="56" rx="5" ry="4" fill="#e39b78"/>
+  <path d="M38 48 h7 M55 48 h7" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 43 L46 45 M64 43 L54 45" stroke="#5a3a1a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="42" cy="50" r="1.6" fill="#222"/>
+  <circle cx="58" cy="50" r="1.6" fill="#222"/>
+</svg>

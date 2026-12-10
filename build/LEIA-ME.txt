@@ -1,0 +1,31 @@
+anãochat — o chat onde todo mundo é anão
+========================================
+
+COMO USAR (versão à prova de burro):
+1. Extraia esta pasta inteira em qualquer lugar (Área de Trabalho serve).
+2. Dê dois cliques em anaochat.exe.
+3. Se o Windows reclamar ("O Windows protegeu o computador"), clique em
+   "Mais informações" e depois em "Executar assim mesmo". Ele reclama porque
+   o programa não é assinado, não porque é vírus. Confia no anão.
+4. Diga que é maior de idade, escolha o "cérebro" que o app recomendar e clique
+   em Baixar. Espere. Vá tomar um café.
+5. Poste. Os anons respondem.
+
+PRECISA DE:
+- Windows 10 ou 11, 64 bits.
+- Uns 2 GB de RAM livres pro modelo mais fraco; 8+ GB de placa de vídeo pro melhor.
+- Internet só para baixar o modelo na primeira vez. Depois roda 100% offline.
+
+ONDE FICAM AS COISAS:
+- Modelos baixados: %LOCALAPPDATA%\anaochat\modelos
+- Configurações e logs: %LOCALAPPDATA%\anaochat
+- Quer levar num pendrive? Crie um arquivo vazio chamado portatil.txt
+  ao lado do anaochat.exe e tudo passa a ficar na pasta "dados" ao lado dele.
+
+DEU RUIM?
+- "o anão passou mal": tente um modelo menor ou marque "Usar só a CPU" nas configurações.
+- Veja %LOCALAPPDATA%\anaochat\logs\motor.log
+- A janela não abre? Rode "anaochat.exe --navegador" para abrir no navegador.
+
+AVISO: conteúdo gerado por modelo treinado em chans. Ofensivo, mentiroso e +18.
+Nada que o anão diz é verdade ou opinião de alguém.
